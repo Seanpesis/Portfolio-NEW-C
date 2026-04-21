@@ -114,7 +114,7 @@ export default function Nav() {
         {/* Right: CV + Get In Touch + hamburger */}
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <a
-            href="/cv/Sean_Pesis_CV.pdf"
+            href="/cv/Sean Pesis - CV .pdf"
             download
             style={{
               fontSize: 13,

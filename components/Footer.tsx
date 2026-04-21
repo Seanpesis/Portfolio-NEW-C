@@ -245,7 +245,7 @@ export default function Footer() {
 
             {/* CV download */}
             <a
-              href="/cv/Sean_Pesis_CV.pdf"
+              href="/cv/Sean Pesis - CV .pdf"
               target="_blank"
               rel="noopener noreferrer"
               style={{
