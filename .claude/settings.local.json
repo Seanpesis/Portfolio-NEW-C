@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest *)",
+      "Bash(cp *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(node -e ' *)",
+      "Bash(python3 *)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s http://localhost:5000)",
+      "Bash(pkill -f \"next dev\")",
+      "Read(//c/Users/seanp/Documents/Projects/SeanNewWEB/public/certificates/**)",
+      "Read(//c/Users/seanp/Documents/Projects/SeanNewWEB/src/data/**)",
+      "Bash(cp \"C:/Users/seanp/Documents/Projects/SeanNewWEB/public/certificates/bsc.pdf\" \"C:/Users/seanp/Documents/Projects/AI-Porfolio/public/certificates/bsc.pdf\")",
+      "Bash(cp \"C:/Users/seanp/Documents/Projects/SeanNewWEB/public/certificates/hit-js-nodejs.pdf\" \"C:/Users/seanp/Documents/Projects/AI-Porfolio/public/certificates/hit-js-nodejs.pdf\")",
+      "Bash(curl *)",
+      "WebFetch(domain:sean-pesis-portfolio.vercel.app)",
+      "Bash(git remote *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(vercel *)"
+    ]
+  }
+}
