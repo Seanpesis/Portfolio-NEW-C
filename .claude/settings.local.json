@@ -23,7 +23,8 @@
       "Bash(vercel *)",
       "Bash(npx tsc *)",
       "Bash(npx next *)",
-      "Bash(git rm *)"
+      "Bash(git rm *)",
+      "Bash(git config *)"
     ]
   }
 }
