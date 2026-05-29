@@ -11,10 +11,15 @@ const links = [
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 10);
+      setOverHero(y < window.innerHeight * 0.85);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -33,9 +38,9 @@ export default function Nav() {
         left: 0,
         right: 0,
         zIndex: 100,
-        background: "#ffffff",
-        borderBottom: scrolled ? "1px solid #E0E0E0" : "1px solid transparent",
-        transition: "border-color 0.3s ease",
+        background: overHero ? "#111111" : "#ffffff",
+        borderBottom: scrolled && !overHero ? "1px solid #E0E0E0" : "1px solid transparent",
+        transition: "background 0.35s ease, border-color 0.3s ease",
       }}
     >
       <div
@@ -56,7 +61,7 @@ export default function Nav() {
             alignItems: "center",
             gap: 8,
             textDecoration: "none",
-            color: "#222222",
+            color: overHero ? "#ffffff" : "#222222",
             fontWeight: 700,
             fontSize: 18,
             letterSpacing: "-0.5px",
@@ -66,16 +71,17 @@ export default function Nav() {
             style={{
               width: 32,
               height: 32,
-              background: "#222222",
+              background: overHero ? "#ffffff" : "#222222",
               borderRadius: 6,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#ffffff",
+              color: overHero ? "#111111" : "#ffffff",
               fontSize: 13,
               fontWeight: 700,
               letterSpacing: "-0.5px",
               flexShrink: 0,
+              transition: "background 0.35s ease, color 0.35s ease",
             }}
           >
             SP
@@ -99,12 +105,12 @@ export default function Nav() {
               style={{
                 fontSize: 14,
                 fontWeight: 500,
-                color: "#222222",
+                color: overHero ? "#aaaaaa" : "#222222",
                 textDecoration: "none",
                 transition: "color 0.2s",
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#7B7B7B")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "#222222")}
+              onMouseEnter={(e) => (e.currentTarget.style.color = overHero ? "#ffffff" : "#7B7B7B")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = overHero ? "#aaaaaa" : "#222222")}
             >
               {l.label}
             </a>
@@ -114,17 +120,17 @@ export default function Nav() {
         {/* Right: CV + Get In Touch + hamburger */}
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <a
-            href="/cv/Sean Pesis - CV .pdf"
+            href="/cv/Sean Pesis-CV.pdf"
             download
             style={{
               fontSize: 13,
               fontWeight: 500,
-              color: "#7B7B7B",
+              color: overHero ? "#888888" : "#7B7B7B",
               textDecoration: "none",
               transition: "color 0.2s",
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#222222")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#7B7B7B")}
+            onMouseEnter={(e) => (e.currentTarget.style.color = overHero ? "#ffffff" : "#222222")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = overHero ? "#888888" : "#7B7B7B")}
             className="nav-cv hidden-mobile"
           >
             CV ↓
@@ -134,21 +140,21 @@ export default function Nav() {
             style={{
               fontSize: 14,
               fontWeight: 500,
-              color: "#222222",
-              border: "1px solid #222222",
+              color: overHero ? "#ffffff" : "#222222",
+              border: `1px solid ${overHero ? "rgba(255,255,255,0.3)" : "#222222"}`,
               borderRadius: 6,
               padding: "8px 18px",
               textDecoration: "none",
-              transition: "background 0.25s ease, color 0.25s ease",
+              transition: "background 0.25s ease, color 0.25s ease, border-color 0.35s ease",
               display: "inline-block",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = "#222222";
+              e.currentTarget.style.background = overHero ? "rgba(255,255,255,0.12)" : "#222222";
               e.currentTarget.style.color = "#ffffff";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = "transparent";
-              e.currentTarget.style.color = "#222222";
+              e.currentTarget.style.color = overHero ? "#ffffff" : "#222222";
             }}
           >
             Get In Touch ↗
@@ -169,9 +175,9 @@ export default function Nav() {
             }}
             className="hamburger"
           >
-            <span style={{ display: "block", width: 22, height: 2, background: "#222222", transition: "all 0.3s", transform: menuOpen ? "rotate(45deg) translateY(7px)" : "none" }} />
-            <span style={{ display: "block", width: 22, height: 2, background: "#222222", transition: "all 0.3s", opacity: menuOpen ? 0 : 1 }} />
-            <span style={{ display: "block", width: 22, height: 2, background: "#222222", transition: "all 0.3s", transform: menuOpen ? "rotate(-45deg) translateY(-7px)" : "none" }} />
+            <span style={{ display: "block", width: 22, height: 2, background: overHero ? "#aaaaaa" : "#222222", transition: "all 0.3s", transform: menuOpen ? "rotate(45deg) translateY(7px)" : "none" }} />
+            <span style={{ display: "block", width: 22, height: 2, background: overHero ? "#aaaaaa" : "#222222", transition: "all 0.3s", opacity: menuOpen ? 0 : 1 }} />
+            <span style={{ display: "block", width: 22, height: 2, background: overHero ? "#aaaaaa" : "#222222", transition: "all 0.3s", transform: menuOpen ? "rotate(-45deg) translateY(-7px)" : "none" }} />
           </button>
         </div>
       </div>

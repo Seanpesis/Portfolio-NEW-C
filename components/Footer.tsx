@@ -100,7 +100,7 @@ export default function Footer() {
                   Sean Pesis
                 </div>
                 <div style={{ color: "#7B7B7B", fontSize: 12, marginTop: 1 }}>
-                  Full-Stack AI Engineer
+                  Full-Stack &amp; AI Engineer
                 </div>
               </div>
             </div>
@@ -245,7 +245,7 @@ export default function Footer() {
 
             {/* CV download */}
             <a
-              href="/cv/Sean Pesis - CV .pdf"
+              href="/cv/Sean Pesis-CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
               style={{

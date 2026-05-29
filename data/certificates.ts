@@ -15,7 +15,7 @@ export const certificates: Certificate[] = [
   {
     id: 1,
     title: "B.Sc. Computer Science",
-    issuer: "University, Israel",
+    issuer: "Holon Institute of Technology (HIT), Israel",
     date: "2022 – 2026",
     description:
       "Bachelor of Science in Computer Science. Specialized in backend architecture, distributed systems, algorithms, and software engineering.",

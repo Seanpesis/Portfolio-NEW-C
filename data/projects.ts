@@ -28,6 +28,30 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 0,
+    title: "CareerCoach AI",
+    description:
+      "Production SaaS that gives job seekers AI feedback grounded in their actual resume. RAG pipeline embeds the user's PDF and retrieves relevant context before every Claude response — preventing generic advice and delivering feedback about your specific document. Ships with paywall + auth end-to-end.",
+    tech: ["Next.js 16", "TypeScript", "Claude 3.5 Sonnet", "Pinecone", "Clerk", "Stripe", "Vercel"],
+    category: ["Web", "AI/CV"],
+    link: "https://github.com/Seanpesis",
+    siteLink: "https://careercoach-ai-omega.vercel.app/",
+    color: "#6366f1",
+    icon: "🚀",
+    image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    id: 18,
+    title: "MdSignage",
+    description:
+      "AI-enhanced digital signage platform controlling 18 BrightSign players across Herzliya Medical Center, replacing a third-party SaaS dependency. LLM-powered ingestion pipeline parses Excel and scanned PDF shift rosters into structured schedule data, removing hours of weekly manual entry for operations staff.",
+    tech: ["C#", ".NET 8", "ASP.NET Core", "Blazor", "PostgreSQL", "BrightSign API", "Claude API"],
+    category: ["AI/CV", "Web"],
+    link: "https://github.com/Seanpesis",
+    color: "#0ea5e9",
+    icon: "📺",
+  },
+  {
+    id: 19,
     title: "MdScan",
     description:
       "Bridges the browser–hardware gap by routing scan commands from any web app through a local Windows service directly to a physical TWAIN scanner — no browser plugin required.",

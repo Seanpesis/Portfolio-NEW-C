@@ -10,17 +10,27 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
+    title: "AI & LLMs",
+    skills: [
+      { name: "Claude API", level: 97 },
+      { name: "MCP Servers", level: 95 },
+      { name: "LLM Integration", level: 95 },
+      { name: "Prompt Engineering", level: 90 },
+      { name: "RAG Pipelines", level: 88 },
+      { name: "Document Parsing", level: 85 },
+    ],
+  },
+  {
     title: "Languages",
     skills: [
-      { name: "TypeScript", level: 95 },
-      { name: "JavaScript", level: 95 },
-      { name: "Python", level: 92 },
-      { name: "Java", level: 85 },
-      { name: "C#", level: 80 },
-      { name: "Go", level: 75 },
+      { name: "C#", level: 92 },
+      { name: "TypeScript", level: 90 },
+      { name: "JavaScript", level: 90 },
+      { name: "Python", level: 88 },
+      { name: "Java", level: 82 },
+      { name: "SQL", level: 85 },
       { name: "C/C++", level: 72 },
       { name: "Kotlin", level: 70 },
-      { name: "Rust", level: 65 },
     ],
   },
   {
@@ -39,14 +49,14 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Backend",
     skills: [
+      { name: ".NET / ASP.NET Core", level: 92 },
       { name: "REST APIs", level: 95 },
-      { name: "Node.js", level: 93 },
-      { name: "Express.js", level: 90 },
-      { name: "NestJS", level: 85 },
-      { name: "Django", level: 80 },
-      { name: ".NET", level: 78 },
-      { name: "GraphQL", level: 78 },
-      { name: "Spring", level: 72 },
+      { name: "Node.js", level: 90 },
+      { name: "WebSockets", level: 88 },
+      { name: "Express.js", level: 85 },
+      { name: "GraphQL", level: 75 },
+      { name: "Blazor", level: 80 },
+      { name: "Microservices", level: 82 },
     ],
   },
   {

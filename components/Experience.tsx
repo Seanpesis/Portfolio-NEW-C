@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
-import { certificates } from "@/data/certificates";
+import { workExperience } from "@/data/experience";
 
 export default function Experience() {
-  const [expanded, setExpanded] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState<number | null>(0);
 
   return (
     <section id="experience" style={{ background: "#ffffff", padding: "120px 0" }}>
@@ -34,9 +34,8 @@ export default function Experience() {
             Engineering Journey
           </h2>
           <p style={{ fontSize: 15, color: "#7B7B7B", lineHeight: 1.8, marginBottom: 32 }}>
-            Over the past 4+ years, I&apos;ve had the opportunity to work on a wide range of
-            engineering projects, collaborating with diverse technologies to bring creative
-            solutions to life.
+            5+ years at Herzliya Medical Center — from IT infrastructure to full-stack
+            development to shipping AI systems that run in production every day.
           </p>
           <a
             href="mailto:sean.pesis1@gmail.com"
@@ -55,14 +54,14 @@ export default function Experience() {
           </a>
         </div>
 
-        {/* ── RIGHT: minimal accordion ── */}
+        {/* ── RIGHT: accordion ── */}
         <div>
-          {certificates.map((cert, i) => (
+          {workExperience.map((job, i) => (
             <div
-              key={cert.id}
+              key={job.id}
               style={{
                 borderTop: "1px solid #E0E0E0",
-                borderBottom: i === certificates.length - 1 ? "1px solid #E0E0E0" : "none",
+                borderBottom: i === workExperience.length - 1 ? "1px solid #E0E0E0" : "none",
               }}
             >
               <button
@@ -82,18 +81,15 @@ export default function Experience() {
               >
                 <div>
                   <div style={{ fontSize: 15, fontWeight: 600, color: "#222222" }}>
-                    {cert.title}
+                    {job.role}
                   </div>
                   <div style={{ fontSize: 13, color: "#7B7B7B", marginTop: 3 }}>
-                    {cert.issuer}
+                    {job.company}
                   </div>
                 </div>
 
                 <div style={{ display: "flex", alignItems: "center", gap: 14, flexShrink: 0 }}>
-                  <span style={{ fontSize: 12, color: "#7B7B7B" }}>{cert.date}</span>
-                  {cert.grade && (
-                    <span style={{ fontSize: 12, color: "#7B7B7B" }}>· {cert.grade}</span>
-                  )}
+                  <span style={{ fontSize: 12, color: "#7B7B7B" }}>{job.period}</span>
                   <span
                     style={{
                       fontSize: 18,
@@ -111,46 +107,39 @@ export default function Experience() {
 
               {expanded === i && (
                 <div style={{ paddingBottom: 22 }}>
-                  <p style={{ fontSize: 13, color: "#7B7B7B", lineHeight: 1.7, marginBottom: 14 }}>
-                    {cert.description}
-                  </p>
+                  <ul style={{ margin: 0, padding: 0, listStyle: "none", marginBottom: 16 }}>
+                    {job.bullets.map((bullet, bi) => (
+                      <li
+                        key={bi}
+                        style={{
+                          fontSize: 13,
+                          color: "#7B7B7B",
+                          lineHeight: 1.7,
+                          paddingLeft: 16,
+                          position: "relative",
+                          marginBottom: 8,
+                        }}
+                      >
+                        <span
+                          style={{
+                            position: "absolute",
+                            left: 0,
+                            color: "#222222",
+                            fontWeight: 700,
+                          }}
+                        >
+                          ·
+                        </span>
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
 
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: cert.pdfUrl ? 16 : 0 }}>
-                    {cert.skills.map((s) => (
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                    {job.skills.map((s) => (
                       <span key={s} className="tag-pill">{s}</span>
                     ))}
                   </div>
-
-                  {cert.pdfUrl && (
-                    <a
-                      href={cert.pdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 6,
-                        marginTop: 14,
-                        fontSize: 13,
-                        fontWeight: 600,
-                        color: "#222222",
-                        textDecoration: "none",
-                        borderBottom: "1px solid #222222",
-                        paddingBottom: 1,
-                        transition: "color 0.2s, border-color 0.2s",
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.color = "#7B7B7B";
-                        e.currentTarget.style.borderColor = "#7B7B7B";
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.color = "#222222";
-                        e.currentTarget.style.borderColor = "#222222";
-                      }}
-                    >
-                      View Certificate ↗
-                    </a>
-                  )}
                 </div>
               )}
             </div>

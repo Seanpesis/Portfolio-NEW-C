@@ -29,16 +29,18 @@ export default function About() {
             About Me
           </h2>
           <p style={{ fontSize: 16, color: "#7B7B7B", lineHeight: 1.8, marginBottom: 32 }}>
-            I specialize in turning complex problems into elegant solutions. My approach blends
-            strategic systems thinking with clean code to build backends that scale, frontends that
-            delight, and AI pipelines that ship reliably. B.Sc. Computer Science.
-            Performance-first, security-aware, and always shipping.
+            Software engineer with five years inside Herzliya Medical Center —
+            starting from IT infrastructure, growing through full-stack development, and
+            now shipping the AI tooling that runs on top of it all.
+            B.Sc. Computer Science (HIT, 2026). Building production LLM-integrated platforms
+            in C#/.NET and Next.js that automate clinical workflows using Claude and MCP, with
+            backend APIs and real-time services in C#/.NET and Node.js.
           </p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             {[
-              "With 4+ years of experience, I specialize in building AI-powered, user-focused systems that elegantly solve real-world problems and deliver seamless digital experiences.",
-              "I thrive on working closely with clients, blending creativity and logic to bring their vision to life through thoughtful, impactful engineering solutions.",
+              "From automating 450+ network endpoints to leading an enterprise platform across 10+ hospital departments — 5 years, one organisation, every layer of the stack.",
+              "Specialise in LLM integration: Claude API, MCP servers, RAG pipelines, and document ingestion that eliminates hours of manual work for real clinical teams.",
             ].map((text, i) => (
               <div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
                 <span style={{ color: "#222222", fontWeight: 700, fontSize: 15, flexShrink: 0, marginTop: 2 }}>✓</span>
@@ -51,7 +53,7 @@ export default function About() {
         {/* ── RIGHT: stat + photo ── */}
         <FadeIn direction="up" delay={150}>
           <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-            {/* 120% stat */}
+            {/* Stat */}
             <div>
               <div style={{
                 fontSize: 80,
@@ -60,10 +62,10 @@ export default function About() {
                 lineHeight: 1,
                 letterSpacing: "-3px",
               }}>
-                120%
+                5 yrs
               </div>
               <p style={{ fontSize: 13, color: "#7B7B7B", lineHeight: 1.6, marginTop: 8, maxWidth: 240 }}>
-                Average increase in client engagement in the first 6 months.
+                Inside the same hospital — IT infrastructure → Full-Stack → AI tooling, all in production.
               </p>
             </div>
 
