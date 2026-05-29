@@ -21,8 +21,10 @@ export interface Project {
   downloadLink?: string;
   color: string;
   icon: string;
-  image?: string;        // real screenshot / preview image
+  image?: string;
   flagship?: boolean;
+  hasModal?: boolean;
+  privateRepo?: boolean;
 }
 
 export const projects: Project[] = [
@@ -46,9 +48,11 @@ export const projects: Project[] = [
       "AI-enhanced digital signage platform controlling 18 BrightSign players across Herzliya Medical Center, replacing a third-party SaaS dependency. LLM-powered ingestion pipeline parses Excel and scanned PDF shift rosters into structured schedule data, removing hours of weekly manual entry for operations staff.",
     tech: ["C#", ".NET 8", "ASP.NET Core", "Blazor", "PostgreSQL", "BrightSign API", "Claude API"],
     category: ["AI/CV", "Web"],
-    link: "https://github.com/Seanpesis",
+    link: "https://github.com/Seanpesis/MdSignage",
     color: "#0ea5e9",
     icon: "📺",
+    hasModal: true,
+    privateRepo: true,
   },
   {
     id: 19,

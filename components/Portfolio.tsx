@@ -7,6 +7,9 @@ import FadeIn from "./FadeIn";
 import { projects, categories, type ProjectCategory } from "@/data/projects";
 
 const MdScanModal = dynamic(() => import("./MdScanModal"), { ssr: false });
+const MdSignageModal = dynamic(() => import("./MdSignageModal"), { ssr: false });
+
+const PROFILE_LINK = "https://github.com/Seanpesis";
 
 function ProjectCard({
   p,
@@ -17,11 +20,14 @@ function ProjectCard({
 }) {
   const [hovered, setHovered] = useState(false);
 
+  const hasDetailModal = p.flagship || p.hasModal;
+  const hasSpecificLink = p.link && p.link !== PROFILE_LINK;
+  const isClickable = !!hasDetailModal || !!p.siteLink || !!hasSpecificLink;
+
   const handleClick = () => {
-    if (p.flagship && onOpenModal) onOpenModal();
-    else if (!p.flagship && p.link) {
-      window.open(p.link, "_blank", "noopener noreferrer");
-    }
+    if (hasDetailModal && onOpenModal) { onOpenModal(); return; }
+    if (p.siteLink) { window.open(p.siteLink, "_blank", "noopener noreferrer"); return; }
+    if (hasSpecificLink) { window.open(p.link, "_blank", "noopener noreferrer"); }
   };
 
   return (
@@ -34,7 +40,7 @@ function ProjectCard({
         border: "1px solid #F0F0F0",
         borderRadius: 16,
         overflow: "hidden",
-        cursor: "pointer",
+        cursor: isClickable ? "pointer" : "default",
         display: "flex",
         flexDirection: "column",
         transition: "transform 0.3s ease, box-shadow 0.3s ease",
@@ -98,20 +104,22 @@ function ProjectCard({
           flexWrap: "wrap",
           padding: 16,
         }}>
-          {p.flagship ? (
+          {hasDetailModal ? (
             <span style={{ color: "#ffffff", fontSize: 15, fontWeight: 500, letterSpacing: "0.02em" }}>
               View Case Study ↗
             </span>
           ) : (
             <>
-              <a href={p.link} target="_blank" rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                style={{ color: "#ffffff", fontSize: 13, fontWeight: 600, border: "1px solid rgba(255,255,255,0.5)", borderRadius: 6, padding: "6px 14px", textDecoration: "none", background: "rgba(255,255,255,0.1)", transition: "background 0.2s" }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.2)")}
-                onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.1)")}
-              >
-                GitHub ↗
-              </a>
+              {p.link && p.link !== PROFILE_LINK && (
+                <a href={p.link} target="_blank" rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ color: "#ffffff", fontSize: 13, fontWeight: 600, border: "1px solid rgba(255,255,255,0.5)", borderRadius: 6, padding: "6px 14px", textDecoration: "none", background: "rgba(255,255,255,0.1)", transition: "background 0.2s" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.2)")}
+                  onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.1)")}
+                >
+                  GitHub ↗
+                </a>
+              )}
               {p.siteLink && (
                 <a href={p.siteLink} target="_blank" rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
@@ -180,43 +188,58 @@ function ProjectCard({
 
         {/* Link row — always visible at card bottom */}
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: "auto", borderTop: "1px solid #F0F0F0", paddingTop: 14 }}>
-          <a href={p.link} target="_blank" rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            style={{ fontSize: 13, fontWeight: 500, color: "#222222", textDecoration: "none", transition: "color 0.2s" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#7B7B7B")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#222222")}
-          >
-            GitHub ↗
-          </a>
-          {p.siteLink && (
-            <a href={p.siteLink} target="_blank" rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              style={{ fontSize: 13, fontWeight: 500, color: "#7B7B7B", textDecoration: "none", transition: "color 0.2s" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#222222")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "#7B7B7B")}
+          {hasDetailModal ? (
+            <button
+              onClick={(e) => { e.stopPropagation(); onOpenModal?.(); }}
+              style={{ fontSize: 13, fontWeight: 500, color: "#222222", background: "none", border: "none", padding: 0, cursor: "pointer", textDecoration: "none", transition: "color 0.2s" }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#7B7B7B")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "#222222")}
             >
-              Live ↗
-            </a>
-          )}
-          {p.video && (
-            <a href={p.video} target="_blank" rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              style={{ fontSize: 13, fontWeight: 500, color: "#7B7B7B", textDecoration: "none", transition: "color 0.2s" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#222222")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "#7B7B7B")}
-            >
-              Video ↗
-            </a>
-          )}
-          {p.downloadLink && (
-            <a href={p.downloadLink} target="_blank" rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              style={{ fontSize: 13, fontWeight: 500, color: "#7B7B7B", textDecoration: "none", transition: "color 0.2s" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "#222222")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "#7B7B7B")}
-            >
-              Download ↗
-            </a>
+              View Details →
+            </button>
+          ) : (
+            <>
+              {p.link && p.link !== PROFILE_LINK && (
+                <a href={p.link} target="_blank" rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ fontSize: 13, fontWeight: 500, color: "#222222", textDecoration: "none", transition: "color 0.2s" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = "#7B7B7B")}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = "#222222")}
+                >
+                  GitHub ↗
+                </a>
+              )}
+              {p.siteLink && (
+                <a href={p.siteLink} target="_blank" rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ fontSize: 13, fontWeight: 500, color: "#7B7B7B", textDecoration: "none", transition: "color 0.2s" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = "#222222")}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = "#7B7B7B")}
+                >
+                  Live ↗
+                </a>
+              )}
+              {p.video && (
+                <a href={p.video} target="_blank" rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ fontSize: 13, fontWeight: 500, color: "#7B7B7B", textDecoration: "none", transition: "color 0.2s" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = "#222222")}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = "#7B7B7B")}
+                >
+                  Video ↗
+                </a>
+              )}
+              {p.downloadLink && (
+                <a href={p.downloadLink} target="_blank" rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ fontSize: 13, fontWeight: 500, color: "#7B7B7B", textDecoration: "none", transition: "color 0.2s" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = "#222222")}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = "#7B7B7B")}
+                >
+                  Download ↗
+                </a>
+              )}
+            </>
           )}
         </div>
       </div>
@@ -227,6 +250,7 @@ function ProjectCard({
 export default function Portfolio() {
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>("All");
   const [mdScanOpen, setMdScanOpen] = useState(false);
+  const [mdSignageOpen, setMdSignageOpen] = useState(false);
 
   const filtered =
     activeFilter === "All"
@@ -264,12 +288,21 @@ export default function Portfolio() {
         {/* Grid */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24 }} className="portfolio-grid">
           {filtered.map((p) => (
-            <ProjectCard key={p.id} p={p} onOpenModal={p.flagship ? () => setMdScanOpen(true) : undefined} />
+            <ProjectCard
+              key={p.id}
+              p={p}
+              onOpenModal={
+                p.flagship ? () => setMdScanOpen(true) :
+                p.hasModal ? () => setMdSignageOpen(true) :
+                undefined
+              }
+            />
           ))}
         </div>
       </div>
 
       {mdScanOpen && <MdScanModal onClose={() => setMdScanOpen(false)} />}
+      {mdSignageOpen && <MdSignageModal onClose={() => setMdSignageOpen(false)} />}
 
       <style>{`
         @media (max-width: 1024px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr) !important; } }
